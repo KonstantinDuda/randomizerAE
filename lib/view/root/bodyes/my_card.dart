@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:material_ui/material_ui.dart';
+//import 'package:flutter_html/flutter_html.dart';
 
 import '../../../database/cards_stack.dart';
 
@@ -102,46 +102,47 @@ class MyCard extends StatelessWidget {
       child: Center(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          child: Html(data: text, style: {
-            "body": Style(
-              textAlign: TextAlign.center,
-              fontSize: FontSize(bodyFontSize), // FontSize(18),
-            ),
-            "h1": Style(
-              textAlign: TextAlign.center,
-              fontSize: FontSize(hFontSize), //FontSize(30),
-            ),
-            "h5": Style(margin: Margins.only(top: 5, bottom: 5)),
-            "span.player": Style(
-              color: const Color.fromARGB(255, 3, 192, 60),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.life": Style(
-              color: const Color.fromARGB(255, 3, 192, 60),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.energy": Style(
-              color: const Color.fromARGB(
-                  255, 2, 71, 254), // const Color.fromARGB(255, 0, 191, 255),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.money": Style(
-              color: const Color.fromARGB(255, 255, 126, 0),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.damage": Style(
-              color: const Color.fromARGB(255, 255, 0, 0),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.nemesis": Style(
-              color: const Color.fromARGB(255, 255, 0, 0),
-              fontWeight: FontWeight.bold,
-            ),
-            "span.unleash": Style(
-              color: const Color.fromARGB(255, 255, 0, 0),
-              fontWeight: FontWeight.bold,
-            ),
-          }),
+          child: Text(text),
+          //Html(data: text, style: {
+          //   "body": Style(
+          //     textAlign: TextAlign.center,
+          //     fontSize: FontSize(bodyFontSize), // FontSize(18),
+          //   ),
+          //   "h1": Style(
+          //     textAlign: TextAlign.center,
+          //     fontSize: FontSize(hFontSize), //FontSize(30),
+          //   ),
+          //   "h5": Style(margin: Margins.only(top: 5, bottom: 5)),
+          //   "span.player": Style(
+          //     color: const Color.fromARGB(255, 3, 192, 60),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.life": Style(
+          //     color: const Color.fromARGB(255, 3, 192, 60),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.energy": Style(
+          //     color: const Color.fromARGB(
+          //         255, 2, 71, 254), // const Color.fromARGB(255, 0, 191, 255),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.money": Style(
+          //     color: const Color.fromARGB(255, 255, 126, 0),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.damage": Style(
+          //     color: const Color.fromARGB(255, 255, 0, 0),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.nemesis": Style(
+          //     color: const Color.fromARGB(255, 255, 0, 0),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          //   "span.unleash": Style(
+          //     color: const Color.fromARGB(255, 255, 0, 0),
+          //     fontWeight: FontWeight.bold,
+          //   ),
+          // }),
         ),
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:card_randomizer/database/cards_stack.dart';
 import 'package:card_randomizer/view/root/bodyes/my_card.dart';
 import 'package:card_randomizer/view/root/dialogs/dialog_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../bloc/event_state/turn_order_body_es.dart';

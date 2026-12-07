@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:material_ui/material_ui.dart';
+//import 'package:flutter_html/flutter_html.dart';
 
 class Description extends StatelessWidget {
   final String text;
@@ -23,13 +23,14 @@ class Description extends StatelessWidget {
     return Center(
         child: SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      child: Html(
-        data: data,
-        style: {
-          "span.nextR":
-              Style(fontSize: FontSize(16), fontWeight: FontWeight.bold),
-        },
-      ),
+      child: Text(data),
+      // Html(
+      //   data: data,
+      //   style: {
+      //     "span.nextR":
+      //         Style(fontSize: FontSize(16), fontWeight: FontWeight.bold),
+      //   },
+      // ),
     ));
   }
 }

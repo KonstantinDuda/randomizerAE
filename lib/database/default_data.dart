@@ -190,14 +190,14 @@ class DefaultData {
       //print(
       //"DefData createDD: _cards.length == ${_cards.length} after TOCards generate");
 
-      final String responseFfCards = await rootBundle.loadString(
-        'assets/json/ff_cards.json',
-      );
-      final jsonFfCards = await json.decode(responseFfCards);
-      var fFcards = (jsonFfCards['ff_cards'] as List)
-          .map((e) => AECard.fromMap(e))
-          .toList();
-      _cards.addAll(fFcards);
+      // final String responseFfCards = await rootBundle.loadString(
+      //   'assets/json/ff_cards.json',
+      // );
+      // final jsonFfCards = await json.decode(responseFfCards);
+      // var fFcards = (jsonFfCards['ff_cards'] as List)
+      //     .map((e) => AECard.fromMap(e))
+      //     .toList();
+      // _cards.addAll(fFcards);
       //print("default_data. createDD: _cards.length == ${_cards.length}");
 
       for (var element in _cards) {
@@ -224,16 +224,16 @@ class DefaultData {
           .map((e) => CardsStack.fromJson(e))
           .toList();
 // Friend Foe stacks
-      final String responseFFStacks = await rootBundle.loadString(
-        'assets/json/ff_stacks.json',
-      );
-      final jsonFFStacks = await json.decode(responseFFStacks);
-      var dbFFStacks = (jsonFFStacks['ff_stacks'] as List<dynamic>)
-          .map((e) => CardsStack.fromJson(e))
-          .toList();
+      // final String responseFFStacks = await rootBundle.loadString(
+      //   'assets/json/ff_stacks.json',
+      // );
+      // final jsonFFStacks = await json.decode(responseFFStacks);
+      // var dbFFStacks = (jsonFFStacks['ff_stacks'] as List<dynamic>)
+      //     .map((e) => CardsStack.fromJson(e))
+      //     .toList();
 
       _stacks.addAll(dbStacks);
-      _stacks.addAll(dbFFStacks);
+      // _stacks.addAll(dbFFStacks);
       //print("default_data. createDD: _stacks.length: ${_stacks.length}");
       for (var element in _stacks) {
         _db.createStack(element);
