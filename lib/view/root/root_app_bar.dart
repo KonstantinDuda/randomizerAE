@@ -40,53 +40,33 @@ class _RootAppBarState extends State<RootAppBar> {
       }
       return Container(
         //width: size.width,
-        color: Colors.blue,
+        color: Colors.yellow[50],
         child: Container(
           //width: size.width,
           margin: const EdgeInsets.fromLTRB(0, 30, 0, 0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.center,
-              //   children: [
-              //     const Text('Aeons End Randomizer'),
-              //     Container(
-              //       margin: const EdgeInsets.only(left: 10),
-              //       child: Stack(children: [
-              //         const Icon(Icons.circle_outlined),
-              //         Container(
-              //           margin: const EdgeInsets.fromLTRB(4, 3, 0, 0),
-              //           child: const Icon(Icons.question_mark, size: 16),
-              //         ),
-              //       ]),
-              //     ),
-              //   ],
-              // ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: <Widget>[
                   GestureDetector(
-                    child: Stack(
-                      children: [
-                        Container(
-                          width: 70,
-                          height: 50,
-                          decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.only(
-                                topRight: Radius.circular(20),
-                                bottomRight: Radius.circular(20),
-                              ),
-                              border: Border.all(
-                                color: Colors.black,
-                                width: 2,
-                              )),
+                    child: Container(
+                      width: 70,
+                      height: 70,
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(10),
+                          bottomRight: Radius.circular(10),
                         ),
-                        Container(
-                          margin: const EdgeInsets.only(left: 20),
-                          child: const Icon(Icons.arrow_right, size: 50),
+                        border: Border.all(
+                          color: Colors.black,
+                          width: 2,
                         ),
-                      ],
+                      ),
+                      child: Center(
+                        child: const Icon(Icons.checklist_rtl, size: 40),
+                      ),
                     ),
                     onTap: () {
                       //widget._scaffoldKey.currentState?.openDrawer();
@@ -99,38 +79,66 @@ class _RootAppBarState extends State<RootAppBar> {
                       }
                     },
                   ),
-                  SizedBox(
-                    width: 300, // size.width - 80,
-                    height: 40,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      //itemCount: db.length,
-                      itemCount: stacks.isEmpty ? 0 : stacks.length,
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          child: Container(
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            width: 30,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              //color: db[index].stackColor,
-                              color: stacks[index].stackColor,
-                              borderRadius: BorderRadius.circular(5),
-                              border: Border.all(
+                  Expanded(
+                    child: Container(
+                      //width: 300, // size.width - 80,
+                      height: 100,
+                      margin: const EdgeInsets.only(right: 5, bottom: 5),
+                      //color: Colors.yellow,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        //itemCount: db.length,
+                        itemCount: stacks.isEmpty ? 0 : stacks.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            child: Container(
+                              width: 68,
+                              height: 100,
+                              margin: const EdgeInsets.only(left: 5),
+                              decoration: BoxDecoration(
                                 color: Colors.black,
-                                width: 2,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Center(
+                                child: Container(
+                                  //margin: const EdgeInsets.only(left: 5),
+                                  width: 64,
+                                  height: 96,
+                                  decoration: BoxDecoration(
+                                    color: Colors
+                                        .blue[100], // stacks[index].stackColor,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: BoxBorder.fromLTRB(
+                                      bottom: BorderSide(
+                                        color: stacks[index]
+                                            .stackColor, // Colors.black,
+                                        width: 7.5,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      stacks[index].name,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          onTap: () {
-                            //print(
-                            //  "\n RootAppBar stacks[index].stackType == ${stacks[index].stackType} \n");
-                            context.read<TurnOrderBodyBloc>().add(
-                                TurnOrderBodyChangeActiveStackEvent(
-                                    stacks[index].id));
-                          },
-                        );
-                      },
+                            onTap: () {
+                              //print(
+                              //  "\n RootAppBar stacks[index].stackType == ${stacks[index].stackType} \n");
+                              context.read<TurnOrderBodyBloc>().add(
+                                  TurnOrderBodyChangeActiveStackEvent(
+                                      stacks[index].id));
+                            },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ],
