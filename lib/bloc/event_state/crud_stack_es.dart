@@ -17,19 +17,10 @@ class CRUDDataFromDBEvent extends CRUDStackEvent {}
 
 class CRUDStackNewCardEvent extends CRUDStackEvent {
   final AECard card;
-  //final int id;
-  // final String name;
-  // final bool isOptional;
-  // final String textBeforeOr;
-  // final String textAfterOr;
-  // final String type;
   const CRUDStackNewCardEvent(this.card);
-  // const CRUDStackNewCardEvent(this.id, this.name, this.isOptional,
-  //     this.textBeforeOr, this.textAfterOr /*, this.type*/);
 
   @override
   List<Object> get props => [card];
-  // [id, name, isOptional, textBeforeOr, textAfterOr /*, type*/];
 }
 
 class CRUDStackUpdateAvailableListEvent extends CRUDStackEvent {
@@ -104,6 +95,16 @@ class CRUDStackSuccessActionState extends CRUDStackState {
 
   @override
   List<Object> get props => [cards, stacks, filterType, filterString];
+}
+
+class CRUDStackReorderEvent extends CRUDStackEvent {
+  final int oldStackId;
+  final int newStackId;
+
+  const CRUDStackReorderEvent(this.oldStackId, this.newStackId);
+
+  @override
+  List<Object> get props => [oldStackId, newStackId];
 }
 
 class CRUDStackErrorActionState extends CRUDStackState {

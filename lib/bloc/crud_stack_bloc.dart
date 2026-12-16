@@ -1,3 +1,5 @@
+import 'dart:developer' as console;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../database/default_data.dart';
@@ -23,9 +25,11 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     on<CRUDStackDeleteStackEvent>(_onDeleteStack);
     on<CRUDDataFromDBEvent>(_onDBData);
     on<CRUDStackFilterEvent>(_onFilter);
+    on<CRUDStackReorderEvent>(_onReorderStacks);
   }
 
-  _onInit(CRUDStackInitialEvent event, Emitter<CRUDStackState> emit) async {
+  Future<void> _onInit(
+      CRUDStackInitialEvent event, Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBlock _onInit event == $event");
 
     cards = await defaultData.getCards();
@@ -34,7 +38,8 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
   }
 
-  _onNewCard(CRUDStackNewCardEvent event, Emitter<CRUDStackState> emit) async {
+  Future<void> _onNewCard(
+      CRUDStackNewCardEvent event, Emitter<CRUDStackState> emit) async {
     print(
         "CRUDStackNewCard event.card.name == ${event.card.name} \n event.card.text == ${event.card.text}");
     AECard newCard = event.card;
@@ -62,7 +67,7 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
   //   emit(CRUDStackSuccessActionState(cards, stacks));
   // }
 
-  _onDeleteCard(
+  Future<void> _onDeleteCard(
       CRUDStackDeleteCardEvent event, Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBloc _onDeleteCard card.id == ${event.id}");
 
@@ -72,7 +77,7 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
   }
 
-  _onNewStack(CRUDStackNewStackEvent event, Emitter<CRUDStackState> emit) {
+  void _onNewStack(CRUDStackNewStackEvent event, Emitter<CRUDStackState> emit) {
     print(
         "CRUD Bloc event.stack == ${event.stack}, stacks.length == ${stacks.length}");
 
@@ -87,7 +92,7 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
   }
 
-  _onUpdateStack(
+  Future<void> _onUpdateStack(
       CRUDStackUpdateStackEvent event, Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBloc _onUpdateStack event.stack == ${event.stack}");
     //var stacksFromDB = await db.getAllStacks();
@@ -142,7 +147,7 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     //     "CRUDStackBloc _onUpdateStack stacks.length == ${stacksFromDB.length}, newStacks.length == ${stacks.length}");
   }
 
-  _onUpdateAvailableList(CRUDStackUpdateAvailableListEvent event,
+  Future<void> _onUpdateAvailableList(CRUDStackUpdateAvailableListEvent event,
       Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBloc _onUpdateAvailableList event.List<id> == ${event.id}");
 
@@ -180,7 +185,7 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
   }
 
-  _onDeleteStack(
+  Future<void> _onDeleteStack(
       CRUDStackDeleteStackEvent event, Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBloc _onDeleteStack delete ${event.id}?");
     defaultData.deleteStack(event.id);
@@ -189,7 +194,8 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
     emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
   }
 
-  _onDBData(CRUDDataFromDBEvent event, Emitter<CRUDStackState> emit) async {
+  Future<void> _onDBData(
+      CRUDDataFromDBEvent event, Emitter<CRUDStackState> emit) async {
     //print("CRUDStackBloc _onDBData event == $event");
 
     var localCards = await db.getAllCards();
@@ -203,7 +209,8 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
         CRUDStackSuccessActionState(localCards.toList(), localStacks.toList()));
   }
 
-  _onFilter(CRUDStackFilterEvent event, Emitter<CRUDStackState> emit) async {
+  Future<void> _onFilter(
+      CRUDStackFilterEvent event, Emitter<CRUDStackState> emit) async {
     //print(
     //"CRUDStackBloc _onFilter event.filterType == ${event.filterType}, event.filterString == ${event.filterString}");
 
@@ -272,5 +279,25 @@ class CRUDStackBloc extends Bloc<CRUDStackEvent, CRUDStackState> {
 
     emit(CRUDStackSuccessActionState(filteredCards.toList(),
         filteredStacks.toList(), event.filterType, event.filterString));
+  }
+
+  Future<void> _onReorderStacks(
+      CRUDStackReorderEvent event, Emitter<CRUDStackState> emit) async {
+    //print(
+    //"CRUDStackBloc _onReorderStacks oldStackId == ${event.oldStackId}, newStackId == ${event.newStackId}");
+
+    var oldIndex = stacks.indexWhere((stack) => stack.id == event.oldStackId);
+    var newIndex = stacks.indexWhere((stack) => stack.id == event.newStackId);
+
+    if (oldIndex != -1 && newIndex != -1) {
+      final item = stacks.removeAt(oldIndex);
+      stacks.insert(newIndex, item);
+
+      // Update the order in the database
+      defaultData.reorderStacks(stacks);
+      print("CRUDStackBloc _onReorderStacks stacks reordered, $stacks");
+
+      emit(CRUDStackSuccessActionState(cards.toList(), stacks.toList()));
+    }
   }
 }

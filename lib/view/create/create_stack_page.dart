@@ -73,13 +73,13 @@ class _CreateStackPageState extends State<CreateStackPage> {
     //print("CreateStackPage createNewStack stack == $stack");
   }
 
-  addCard(int index) {
+  void addCard(int index) {
     //print("CreateStackPage addCard id: $index");
     cards.add(allCards[index]);
     //print("CreateStackPage addCard cards: $cards");
   }
 
-  minusCard(int id) {
+  void minusCard(int id) {
     //print("CreateStackPage minusCard id: $id");
     for (var i = 0; i < cards.length; i++) {
       if (cards.isNotEmpty) {

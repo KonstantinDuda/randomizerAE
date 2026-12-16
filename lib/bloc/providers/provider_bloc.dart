@@ -59,7 +59,7 @@ class ProviderBloc extends Bloc<ProviderEvent, ProviderState> {
     //on<HeroListEvent>((event, emit) => emit(HeroListState()));
   }
 
-  _onLoad(LoadingEvent event, Emitter<ProviderState> emit) {
+  void _onLoad(LoadingEvent event, Emitter<ProviderState> emit) {
     //print("ProviderBloc _onLoad");
     try {
       emit(LoadingState());

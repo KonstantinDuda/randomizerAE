@@ -85,12 +85,26 @@ class _RootAppBarState extends State<RootAppBar> {
                       height: 100,
                       margin: const EdgeInsets.only(right: 5, bottom: 5),
                       //color: Colors.yellow,
-                      child: ListView.builder(
+                      child: ReorderableListView.builder(
                         scrollDirection: Axis.horizontal,
                         //itemCount: db.length,
+
                         itemCount: stacks.isEmpty ? 0 : stacks.length,
+                        onReorderItem: (oldIndex, newIndex) {
+                          // if (newIndex > oldIndex) {
+                          //   newIndex -= 1;
+                          // }
+                          print(
+                              "\n RootAppBar onReorderItem oldIndex == $oldIndex, newIndex == $newIndex \n");
+                          final item = stacks.removeAt(oldIndex);
+                          stacks.insert(newIndex, item);
+                          // context.read<CRUDStackBloc>().add(
+                          //     CRUDStackReorderEvent(
+                          //         stacks[oldIndex].id, stacks[newIndex].id));
+                        },
                         itemBuilder: (context, index) {
                           return GestureDetector(
+                            key: Key(stacks[index].id.toString()),
                             child: Container(
                               width: 68,
                               height: 100,

@@ -5,7 +5,7 @@ class Description extends StatelessWidget {
   final String text;
   const Description(this.text, {super.key});
 
-  _textToHtml() {
+  String _textToHtml() {
     String newText = text;
     var nextRuls = RegExp(r'(^|\.[\s]*)+([^.:]+:)');
     newText = newText.replaceAllMapped(nextRuls, (match) {

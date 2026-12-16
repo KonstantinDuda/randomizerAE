@@ -26,7 +26,7 @@ class DBProvider {
     return _aeonsEndDatabase;
   }
 
-  initDatabase() async {
+  Future<Database> initDatabase() async {
     Directory dbPath = await getApplicationDocumentsDirectory();
     String path = join(dbPath.path, "AeonsEndDB.db");
     return await openDatabase(

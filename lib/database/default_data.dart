@@ -47,7 +47,7 @@ class DefaultData {
   //   _cards = newCards;
   // }
 
-  newCard(AECard card) async {
+  Future<void> newCard(AECard card) async {
     // _cards.add(card);
     //print("defData newCard _cards.length == ${_cards.length}");
     _db.createCard(card);
@@ -55,18 +55,19 @@ class DefaultData {
     //print("defData newCard _cards.length == ${_cards.length}");
   }
 
-  updateCard(AECard card) {
+  List<AECard> updateCard(AECard card) {
     for (var i = 0; i < _cards.length; i++) {
       if (_cards[i].id == card.id) {
         _cards[i] = card;
         _db.updateCard(card);
         // print("DefaultData updateCard card == $card");
-        return _cards;
+        // return _cards;
       }
     }
+    return _cards;
   }
 
-  deleteCard(int id) {
+  void deleteCard(int id) {
     _db.deleteCard(id);
     _cards.removeWhere((card) => card.id == id);
   }
@@ -80,7 +81,7 @@ class DefaultData {
   }
 
 // History
-  addCardToStory(int stackId, AECard card, bool isNewTurn) {
+  void addCardToStory(int stackId, AECard card, bool isNewTurn) {
     //print(
     //"DD addCardToStory: stackId == $stackId, card == $card, isNewTurn == $isNewTurn");
     if (isNewTurn && story.containsKey(stackId)) {
@@ -107,7 +108,7 @@ class DefaultData {
     return result;
   }
 
-  clearHistory(int stackId) {
+  void clearHistory(int stackId) {
     if (story.containsKey(stackId)) {
       story[stackId]!.clear();
     }
@@ -148,16 +149,16 @@ class DefaultData {
     return stack;
   }
 
-  newStack(CardsStack stack) async {
+  Future<void> newStack(CardsStack stack) async {
     await _db.createStack(stack);
     _stacks = await _db.getAllStacks();
   }
 
-  setStacks(List<CardsStack> newStacks) {
+  void setStacks(List<CardsStack> newStacks) {
     _stacks = newStacks;
   }
 
-  updateStack(CardsStack stack) {
+  List<CardsStack> updateStack(CardsStack stack) {
     for (var i = 0; i < _stacks.length; i++) {
       if (_stacks[i].id == stack.id) {
         _stacks[i] = stack;
@@ -169,13 +170,13 @@ class DefaultData {
     return _stacks;
   }
 
-  deleteStack(int id) {
+  void deleteStack(int id) {
     _db.deleteStack(id);
     _stacks.removeWhere((stack) => stack.id == id);
   }
 
 // Default Data
-  createDefaultData() async {
+  Future<void> createDefaultData() async {
     var firstRunCards = await _db.getAllCards();
     if (firstRunCards.isEmpty) {
       // If the database is empty, create default data
@@ -242,5 +243,9 @@ class DefaultData {
       //print("default_data. firstRunStacks.isNotEmpty");
       _stacks = firstRunStacks;
     }
+  }
+
+  void reorderStacks(List<CardsStack> stacks) {
+    _stacks = stacks;
   }
 }

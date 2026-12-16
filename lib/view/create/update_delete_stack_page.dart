@@ -37,7 +37,7 @@ class _UpdateDeleteStackPageState extends State<UpdateDeleteStackPage> {
   String curentTypeString = "All";
   String filterString = "";
 
-  stackColor(Color color) {
+  Container stackColor(Color color) {
     return Container(
       width: 20,
       height: 20,
@@ -45,7 +45,7 @@ class _UpdateDeleteStackPageState extends State<UpdateDeleteStackPage> {
     );
   }
 
-  cardWidget(int index) {
+  Column cardWidget(int index) {
     return Column(
       children: [
         MyCard(

@@ -48,7 +48,7 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
     super.dispose();
   }
 
-  myText(String text) {
+  Center myText(String text) {
     return Center(
       child: Text(
         text,
@@ -661,7 +661,7 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
     });
   }
 
-  _dialogAboutStack(CardsStack stack, BuildContext context) async {
+  Future<void> _dialogAboutStack(CardsStack stack, BuildContext context) async {
     String collback = await showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -676,7 +676,8 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
     }
   }
 
-  _dialogShuffleLink(int stackId, AECard card, List<CardsStack> stacks) async {
+  Future<void> _dialogShuffleLink(
+      int stackId, AECard card, List<CardsStack> stacks) async {
     String collback = await showDialog(
       context: context,
       builder: (BuildContext context) {

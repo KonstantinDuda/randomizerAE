@@ -61,7 +61,7 @@ class _StackWidgetState extends State<StackWidget> {
     //stackName = widget.stack.name;
   }
 
-  changeType(String value) {
+  void changeType(String value) {
     if (value != stringType) {
       //print("StackWidget: ${changedStack.name} Stack type changed to $value");
       var newStackType = StackType.turnOrder;
@@ -84,7 +84,7 @@ class _StackWidgetState extends State<StackWidget> {
     }
   }
 
-  changeColor(Color value) {
+  void changeColor(Color value) {
     if (value != changedStack.stackColor) {
       //print("StackWidget: "
       //  "${changedStack.name} Stack color changed to ${value.toARGB32()}");

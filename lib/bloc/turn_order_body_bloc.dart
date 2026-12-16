@@ -253,7 +253,7 @@ class TurnOrderBodyBloc extends Bloc<TurnOrderBodyEvent, TurnOrderBodyState> {
         links));
   }
 
-  _onDiscard(
+  void _onDiscard(
       TurnOrderBodyDiscardEvent event, Emitter<TurnOrderBodyState> emit) {
     //print(
     //"TurnOrderBodyBloc _onDiscard card or stack name from where it colled== ${event.name} \n");
@@ -435,7 +435,7 @@ class TurnOrderBodyBloc extends Bloc<TurnOrderBodyEvent, TurnOrderBodyState> {
         curentStack, curentAP, List.from(stacks), links));
   }
 
-  _onPutInTheButtom(
+  void _onPutInTheButtom(
       TurnOrderBodyPutInButtomEvent event, Emitter<TurnOrderBodyState> emit) {
     //print("TurnOrderBodyBloc _onPutInTheButtom event.text == ${event.text} \n");
     AECard card = AECard(id: 0, text: "", name: "");
@@ -462,7 +462,7 @@ class TurnOrderBodyBloc extends Bloc<TurnOrderBodyEvent, TurnOrderBodyState> {
         curentStack, curentAP, List.from(stacks), links));
   }
 
-  _onPunOnTop(
+  void _onPunOnTop(
       TurnOrderBodyPutOnTopEvent event, Emitter<TurnOrderBodyState> emit) {
     //print("TurnOrderBodyBloc _onPutInTheButtom event.text == ${event.text}");
     //print(
@@ -561,7 +561,7 @@ class TurnOrderBodyBloc extends Bloc<TurnOrderBodyEvent, TurnOrderBodyState> {
         newStack, newAlreadyPlayed, List.from(stacks), links));
   }
 
-  _onAddDeleteStack(TurnOrderAddDeleteStackEvent event,
+  Future<void> _onAddDeleteStack(TurnOrderAddDeleteStackEvent event,
       Emitter<TurnOrderBodyState> emit) async {
     //print("TOBB _onAddDeleteStack: event.ids == ${event.ids}");
 
@@ -686,7 +686,8 @@ class TurnOrderBodyBloc extends Bloc<TurnOrderBodyEvent, TurnOrderBodyState> {
     emit(TurnOrderBodySuccessActionState(curentStack, curentAP, stacks, links));
   }
 
-  _saveStacksAndAP(int stackId, List<AECard> stackCards, List<AECard> apCards) {
+  void _saveStacksAndAP(
+      int stackId, List<AECard> stackCards, List<AECard> apCards) {
     var stackIndex = stacks.indexWhere((element) => element.id == stackId);
     //print("TOBB _saveStacksAndAP: stackIndex == $stackIndex");
     stacks[stackIndex] = stacks[stackIndex].copyWith(cards: stackCards);
