@@ -36,19 +36,21 @@ class _RootPage extends State<RootPage> {
             SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: const RootAppBar(/*_scaffoldKey*/)),
-            BlocBuilder<RootBodyProviderBloc, RootBodyProviderState>(
-                builder: (_, state) {
-              if (state is RootBodyLoadingState) {
-                return const LoadingRootBodyPage();
-              } else if (state is RootBodyTurnOrderState) {
-                return const TurnOrderBody();
-              } else /*if(state is RootBodyFriendFoeState) {
-                return const FriendFoeBody(/*state.stack*/);
-              } else*/
-              {
-                return const LoadingRootBodyPage();
-              }
-            }),
+            Expanded(
+              child: BlocBuilder<RootBodyProviderBloc, RootBodyProviderState>(
+                  builder: (_, state) {
+                if (state is RootBodyLoadingState) {
+                  return const LoadingRootBodyPage();
+                } else if (state is RootBodyTurnOrderState) {
+                  return const TurnOrderBody();
+                } else /*if(state is RootBodyFriendFoeState) {
+                  return const FriendFoeBody(/*state.stack*/);
+                } else*/
+                {
+                  return const LoadingRootBodyPage();
+                }
+              }),
+            ),
             //const TurnOrderBody(),
           ],
         ),

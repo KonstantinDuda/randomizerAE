@@ -69,27 +69,27 @@ class _RootAppBarState extends State<RootAppBar> {
                       ),
                     ),
                     onTap: () {
-                      //widget._scaffoldKey.currentState?.openDrawer();
                       if (mounted) {
                         Scaffold.of(context).openDrawer();
-                        //  context.read<ProviderBloc>()
-                        //              .add(DrawerEvent());
-                      } else {
-                        //print("RootAppBar widget is not mounted");
                       }
                     },
                   ),
                   Expanded(
                     child: Container(
-                      //width: 300, // size.width - 80,
                       height: 100,
                       margin: const EdgeInsets.only(right: 5, bottom: 5),
-                      //color: Colors.yellow,
                       child: ReorderableListView.builder(
                         scrollDirection: Axis.horizontal,
-                        //itemCount: db.length,
-
                         itemCount: stacks.isEmpty ? 0 : stacks.length,
+                        padding: const EdgeInsets.only(left: 2.5),
+                        proxyDecorator: (child, index, animation) {
+                          return Material(
+                            color: Colors.transparent,
+                            elevation: 0,
+                            shadowColor: Colors.transparent,
+                            child: child,
+                          );
+                        },
                         onReorderItem: (oldIndex, newIndex) {
                           // if (newIndex > oldIndex) {
                           //   newIndex -= 1;
@@ -98,21 +98,19 @@ class _RootAppBarState extends State<RootAppBar> {
                               "\n RootAppBar onReorderItem oldIndex == $oldIndex, newIndex == $newIndex \n");
                           final item = stacks.removeAt(oldIndex);
                           stacks.insert(newIndex, item);
-                          // context.read<CRUDStackBloc>().add(
-                          //     CRUDStackReorderEvent(
-                          //         stacks[oldIndex].id, stacks[newIndex].id));
                         },
                         itemBuilder: (context, index) {
-                          return GestureDetector(
+                          return Container(
                             key: Key(stacks[index].id.toString()),
-                            child: Container(
-                              width: 68,
-                              height: 100,
-                              margin: const EdgeInsets.only(left: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
+                            width: 68,
+                            height: 100,
+                            margin:
+                                const EdgeInsets.only(left: 2.5, right: 2.5),
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: GestureDetector(
                               child: Center(
                                 child: Container(
                                   //margin: const EdgeInsets.only(left: 5),
@@ -142,14 +140,14 @@ class _RootAppBarState extends State<RootAppBar> {
                                   ),
                                 ),
                               ),
+                              onTap: () {
+                                //print(
+                                //  "\n RootAppBar stacks[index].stackType == ${stacks[index].stackType} \n");
+                                context.read<TurnOrderBodyBloc>().add(
+                                    TurnOrderBodyChangeActiveStackEvent(
+                                        stacks[index].id));
+                              },
                             ),
-                            onTap: () {
-                              //print(
-                              //  "\n RootAppBar stacks[index].stackType == ${stacks[index].stackType} \n");
-                              context.read<TurnOrderBodyBloc>().add(
-                                  TurnOrderBodyChangeActiveStackEvent(
-                                      stacks[index].id));
-                            },
                           );
                         },
                       ),

@@ -91,7 +91,71 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
         }
       }
 
-      return Expanded(
+      return Column(
+        children: [
+          Container(
+              height: 30,
+              color: Colors.yellow[50],
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        stack.name,
+                        style: const TextStyle(fontSize: 30),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  IconButton(icon: Icon(Icons.abc, size: 30), onPressed: () {}),
+                ],
+              )),
+          Stack(children: [
+            Container(
+              height: 20,
+              decoration: BoxDecoration(
+                color: Colors.blue[100],
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            Container(
+              height: 13,
+              decoration: BoxDecoration(
+                color: Colors.yellow[50],
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+          ]),
+          Expanded(
+            child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      color: Colors.green[50],
+                        child: Text("Green area"),
+                    ),
+                  ),
+                  Container(
+                    //height: 100,
+                    color: Colors.red[50],
+                    child: Text("Red area"),
+                  ),
+                ],
+              
+            ),
+          ),
+          Container(
+            height: 20,
+            margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+            decoration: BoxDecoration(
+              color: Colors.blue[100],
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ],
+      );
+
+      /* Expanded(
         child: LayoutBuilder(
           builder: ((context, constraints) {
             double lbWidth = constraints.maxWidth;
@@ -100,7 +164,7 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
             Size mainObjSize = const Size(120, 200);
 
             return Container(
-              color: Colors.blue,
+              color: Colors.blue[100],
               //height: bodyContainerSize.height,
               padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
               child: Column(
@@ -657,7 +721,7 @@ class _TurnOrderBodyState extends State<TurnOrderBody>
             );
           }),
         ),
-      );
+      );*/
     });
   }
 

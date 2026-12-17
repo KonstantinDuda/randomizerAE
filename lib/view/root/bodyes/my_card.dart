@@ -83,8 +83,8 @@ class MyCard extends StatelessWidget {
       return text;
     }
 
-    double hFontSize = size.height > 250 ? 30 : 20;
-    double bodyFontSize = size.height > 250 ? 18 : 12;
+    // double hFontSize = size.height > 250 ? 30 : 20;
+    // double bodyFontSize = size.height > 250 ? 18 : 12;
     String text = textToHtml();
 
     return Container(
